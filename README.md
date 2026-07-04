@@ -248,7 +248,7 @@ pip install -r requirements.txt
 
 The fine-tuned YOLOv8 checkpoint is not stored in this repository (or is stored via Git LFS/an external drive — confirm which applies to your clone). Download it and place it at `checkpoints/best.pt`:
 
-> 📦 **Model weights:** _[Add your Google Drive checkpoint link here]_
+> 📦 **Model weights:** _[[Yolo weights](https://drive.google.com/file/d/1qg1ziA6HhRmhrzxvkL307KvVrj2Wr4iu/view?usp=sharing)]_
 
 ```bash
 # after downloading, ensure the file lives at:
@@ -375,14 +375,3 @@ flowchart TD
 | **Zone Editor** | "Zone Editor" page | Click-to-draw polygon editor: choose a reference frame (from a previous analysis or an uploaded image), click to add vertices, undo/clear/finish, name and save zones, or discard changes and reload from disk. |
 
 ---
-
-## Notes on Missing / Unconfirmed Information
-
-To keep this document accurate rather than speculative, the following are **not present in the repository** and should be confirmed or added by the maintainer:
-
-- No `LICENSE` file — the project's license terms are undefined.
-- No Dockerfile, `docker-compose.yml`, or other container/deployment configuration.
-- No CI/CD pipeline configuration (e.g. GitHub Actions).
-- No pinned Python version (`pyproject.toml`, `.python-version`); this document infers **Python 3.10+** from the `X | None` type-hint syntax used throughout `src/`.
-- No explicit GPU/CUDA/RAM requirements are documented in the codebase; figures above are general guidance, not values taken from the repo.
-- The model weights (`checkpoints/best.pt`) and any demo video/screenshots are expected to be distributed externally (e.g. Google Drive) — links are left as placeholders above for the maintainer to fill in.
