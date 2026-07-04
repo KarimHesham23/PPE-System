@@ -1,0 +1,10 @@
+ultralytics>=8.4
+lap>=0.5.12
+opencv-python>=4.9
+streamlit>=1.58
+plotly>=6.0
+pandas>=2.2
+reportlab>=5.0
+pydantic>=2.0
+pydantic-settings>=2.0
+streamlit-image-coordinates>=0.4

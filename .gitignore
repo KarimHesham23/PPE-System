@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Environment variables (see .env.example for the template) ---
+.env
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Streamlit ---
+.streamlit/secrets.toml
+
+# --- Model weights (distributed separately -- see README) ---
+checkpoints/*.pt
+checkpoints/*.onnx
+checkpoints/*.engine
+
+# --- Runtime-generated data (recreated automatically on first run) ---
+data/
+
+# --- Generated reports ---
+reports/output/
+
+# --- Test artifacts ---
+tests/output/

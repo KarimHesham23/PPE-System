@@ -1,0 +1,32 @@
+# BoT-SORT tracker config (default tracker for this project).
+# Based on Ultralytics' bundled botsort.yaml, with track_buffer raised so
+# temporarily occluded workers keep their ID instead of getting a new one.
+# Docs: https://docs.ultralytics.com/modes/track
+
+tracker_type: botsort # (str) Tracker backend: botsort
+track_high_thresh: 0.25 # (float) First-stage match threshold; raise for cleaner tracks, lower to keep more
+track_low_thresh: 0.1 # (float) Second-stage threshold for low-score matches; balances recovery vs drift
+new_track_thresh: 0.25 # (float) Start a new track if no match >= this; higher reduces false tracks
+track_buffer: 45 # (int) Frames to keep lost tracks alive; raised from the default 30 for better occlusion tolerance
+match_thresh: 0.8 # (float) Association similarity threshold (IoU/cost); tune with detector quality
+fuse_score: True # (bool) Fuse detection score with motion/IoU for matching; stabilizes weak detections
+
+# BoT-SORT specifics
+# gmc_method estimates *camera* ego-motion (via sparse optical flow) and warps
+# every track's predicted position by it each frame. This system's cameras
+# are fixed (CCTV-style safety monitoring, not handheld/vehicle-mounted), so
+# there is no camera motion to compensate for -- and on a low-texture or
+# fully occluded frame, sparseOptFlow can find no keypoints and produces a
+# degenerate motion estimate, which then corrupts every lost track's
+# predicted position and causes spurious ID switches on reappearance
+# (verified: with sparseOptFlow, a worker fully occluded for as little as
+# 0.2s got reassigned a new ID regardless of track_buffer/lost-track-timeout;
+# with gmc_method: none, the same worker's ID survives occlusions up to
+# several seconds, bounded only by the configured lost-track timeout).
+gmc_method: none # (str) Global motion compensation: sparseOptFlow|orb|sift|ecc|none; only helps moving-camera scenes
+
+# ReID model related thresh
+proximity_thresh: 0.5 # (float) Min IoU to consider tracks proximate for ReID; higher is stricter
+appearance_thresh: 0.8 # (float) Min appearance similarity for ReID; raise to avoid identity swaps
+with_reid: False # (bool) Enable ReID model use; needs extra model and compute. Turn on for tougher occlusion scenes.
+model: auto # (str) ReID model name/path; "auto" uses detector features if available
