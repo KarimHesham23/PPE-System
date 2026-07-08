@@ -28,7 +28,7 @@ The system consumes a **fine-tuned YOLOv8 checkpoint** (trained offline, not ret
 
 ## Demo
 
-> 📹 **Demo video:** _[Add your Google Drive / video link here]_
+> 📹 **Demo video:** _[https://drive.google.com/file/d/1IW0-0s454ZbfSFTjxPrpjAdNTyhRUFAl/view?usp=sharing]_
 
 
 ---
