@@ -218,7 +218,7 @@ The YOLOv8 checkpoint itself was fine-tuned **offline**, outside the running app
 **1. Clone the repository**
 
 ```bash
-git clone <your-repository-url>
+git clone <https://github.com/KarimHesham23/PPE-System.git>
 cd ppe_system
 ```
 
